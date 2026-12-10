@@ -8,30 +8,26 @@ namespace Quadtree
     {
         private List<Vector2> _nodes;
         private float _length; private float _height;
-        private Vector2 _topLeft;   
+        private Vector2 _origin; // bottom left of each quad   
         private int _threshold;
-        Utils.Utils ut = new Utils.Utils();
 
-
-        public Quadtree(List<Vector2> nodesInput, Vector2 dimens, int threshold, Vector2 topleft)
+        public Quadtree(List<Vector2> nodesInput, Vector2 dimens, int threshold, Vector2 origin)
         {
             _nodes = nodesInput; _threshold = threshold;
             _height = dimens.Y; _length = dimens.X; 
-            _topLeft = topleft; 
-            //System.Console.WriteLine($"TOP LEFT: X {topleft.X}, Y {topleft.Y}");
+            _origin = origin; 
             Search(_nodes);
-            //System.Console.WriteLine(ShowPoints(this));
         }
 
         private /*List<Vector2>*/ void Search(List<Vector2> nodes)
         {
+            System.Console.WriteLine(ShowPoints(_length, _height, _origin));
             List<Vector2> nodesWithin = new List<Vector2>();
-            foreach (Vector2 vec in  nodes)
+            foreach (Vector2 vec in nodes)
             {
-                if (vec.X >= _topLeft.X && vec.X <= (_topLeft.X + _length)) // X bounds within
+                if (vec.X >= _origin.X && vec.X <= (_origin.X + _length)) // within x bounds
                 {
-
-                    if (vec.Y <= _topLeft.Y && vec.Y >= (_topLeft.Y - _height)) // Y within bounds
+                    if (vec.Y > _origin.Y && vec.Y <= (_origin.Y + _height)) // within y
                     {
                         nodesWithin.Add(vec);
                     }
@@ -50,14 +46,25 @@ namespace Quadtree
         public void Split(List<Vector2> nodes)
         {
 
-            Vector2 dimens; dimens.X = _length /2; dimens.Y = _height / 2; // half length and height
-            new Quadtree(nodes, dimens, _threshold, _topLeft); //top left               |-----------------------|
-            Vector2 tl; tl.X = _topLeft.X + _length / 2; tl.Y = _topLeft.Y; //          |           |           |
-            new Quadtree(nodes, dimens, _threshold, tl); //top right                    |           |           |
-            tl.X = _topLeft.X; tl.Y = _topLeft.Y + _height / 2;            //           |-----------|-----------|
-            new Quadtree(nodes, dimens, _threshold, tl); //bottom left                  |           |           |
-            tl.X = _topLeft.X + _length / 2; //                                         |           |           |
-            new Quadtree(nodes, dimens, _threshold, tl); //bottom right                 |-----------------------|
+            //Vector2 dimens; dimens.X = _length /2; dimens.Y = _height / 2; // half length and height
+            //new Quadtree(nodes, dimens, _threshold, _topLeft); //top left               |-----------------------|
+            //Vector2 tl; tl.X = _topLeft.X + _length / 2; tl.Y = _topLeft.Y; //          |           |           |
+            //new Quadtree(nodes, dimens, _threshold, tl); //top right                    |           |           |
+            //tl.X = _topLeft.X; tl.Y = _topLeft.Y + _height / 2;            //           |-----------|-----------|
+            //new Quadtree(nodes, dimens, _threshold, tl); //bottom left                  |           |           |
+            //tl.X = _topLeft.X + _length / 2; //                                         |           |           |
+            //new Quadtree(nodes, dimens, _threshold, tl); //bottom right                 |-----------------------|
+
+            Vector2 dimens; dimens.X = _length /2; dimens.Y = _height / 2;
+            Vector2 bl; 
+            bl.Y = _height / 2; bl.X = 0; // temp variable to work through the origins for the 4 childs
+            new Quadtree(nodes, dimens, _threshold, bl);
+            bl.X = _length / 2;
+            new Quadtree(nodes, dimens, _threshold, bl);
+            bl.X = 0; bl.Y = 0;
+            new Quadtree(nodes, dimens, _threshold, bl);
+            bl.X = _length / 2;
+            new Quadtree(nodes, dimens, _threshold, bl);
         }
 
         private void Return(List<Vector2> vecs)
@@ -66,17 +73,17 @@ namespace Quadtree
         }
 
         public float Length => _length; public float Height => _height;
-        public Vector2 TopLeftPosition => _topLeft;
+        public Vector2 Origin => _origin;
 
 
         public string ShowPoints(float length, float height, Vector2 pos)
         {
-            return $"Top Left: X: {pos.X}, Y: {pos.Y}\nTop Right: X: {pos.X + length}, Y: {pos.Y}\nBottom Left: X: {pos.X}, Y: {pos.Y - height}\nBottom Right: X: {pos.X + length}, Y: {pos.Y - height}";
+            return $"Bottom Left: ({pos.X}, {pos.Y})\nBottom Right: ({pos.X + length}, {pos.Y})\nTop Left: ({pos.X}, {pos.Y + height})\nTop Right ({pos.X + length}, {pos.Y + height})";
         }
 
         public string ShowPoints(Quadtree quad)
         {
-            return ShowPoints(quad.Length, quad.Height, quad.TopLeftPosition);
+            return ShowPoints(quad.Length, quad.Height, quad.Origin);
         }
     }
 }

@@ -3,15 +3,15 @@ using System.Numerics;
 
 namespace Utils
 {
-    class Utils 
+class Utils 
+{
+    public void PrintAllNodes(List<Vector2> vecs)
     {
-        public void PrintAllNodes(List<Vector2> vecs)
+        foreach (Vector2 vec in vecs)
         {
-            foreach (Vector2 vec in vecs)
-            {
-                System.Console.WriteLine("X:" + vec.X);
-                System.Console.WriteLine("Y:" + vec.Y);
-            }
+            System.Console.WriteLine("X:" + vec.X);
+            System.Console.WriteLine("Y:" + vec.Y);
         }
     }
+}
 }

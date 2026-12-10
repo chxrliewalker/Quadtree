@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Quadtree")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+87f4c4d96368d1d6b1ef8748766d92af546d477b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Quadtree")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Quadtree")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

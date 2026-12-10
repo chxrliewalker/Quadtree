@@ -12,3 +12,4 @@
 /home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.pdb
 /home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.genruntimeconfig.cache
 /home/charlie/Quadtree/obj/Debug/net10.0/ref/Quadtree.dll
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.sourcelink.json
