@@ -1,0 +1,14 @@
+/home/charlie/Quadtree/bin/Debug/net10.0/Quadtree
+/home/charlie/Quadtree/bin/Debug/net10.0/Quadtree.deps.json
+/home/charlie/Quadtree/bin/Debug/net10.0/Quadtree.runtimeconfig.json
+/home/charlie/Quadtree/bin/Debug/net10.0/Quadtree.dll
+/home/charlie/Quadtree/bin/Debug/net10.0/Quadtree.pdb
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.GeneratedMSBuildEditorConfig.editorconfig
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.AssemblyInfoInputs.cache
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.AssemblyInfo.cs
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.csproj.CoreCompileInputs.cache
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.dll
+/home/charlie/Quadtree/obj/Debug/net10.0/refint/Quadtree.dll
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.pdb
+/home/charlie/Quadtree/obj/Debug/net10.0/Quadtree.genruntimeconfig.cache
+/home/charlie/Quadtree/obj/Debug/net10.0/ref/Quadtree.dll
